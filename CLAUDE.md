@@ -5,17 +5,16 @@ Project guidance for Claude Code. Read this before working in this repo.
 ## What this is
 
 Puneet Dhaliwal's personal **mechanical-engineering portfolio website**. A Next.js app
-with per-project detail pages, deployed on **Vercel**.
+with per-project detail pages, statically exported and hosted on **GitHub Pages**.
 
 - **Repo:** https://github.com/PuneetD05/PuneetDhaliwal (GitHub user: `PuneetD05`)
 - **Local path:** `C:\Users\Punee\Downloads\portfolio`
-- **Live site:** Vercel (URL set during Vercel setup). NOTE: the old React+Vite version
-  is still on GitHub Pages at https://puneetd05.github.io/PuneetDhaliwal/ until fully cut over.
+- **Live site:** https://puneetd05.github.io/PuneetDhaliwal/ (public — anyone with the link)
 
 ## ⚠️ Working rules (important)
 
 - **Never `git push` / deploy to production without asking Puneet first.** Commit locally,
-  then summarize and ask before pushing. (Vercel auto-deploys on push to the production branch.)
+  then summarize and ask before pushing. (A push to `main` auto-deploys the live site via GitHub Actions.)
 - **Address the user as "Puneet"** in responses.
 - Puneet is **early in his coding journey** — explain simply, give copy-paste commands, avoid
   unexplained jargon. Priority for his work: **Design > Functionality > Features > Ease.**
@@ -25,15 +24,14 @@ with per-project detail pages, deployed on **Vercel**.
 - **Next.js 15 (App Router)** + **React 19**
 - **Plain CSS** (no framework) — all styles in `app/globals.css`, theme tokens in `:root`
 - **Inter** via `next/font/google`
-- Hosted on **Vercel** (auto-deploys from GitHub)
+- **Static export** (`output: "export"`) → hosted on **GitHub Pages** via GitHub Actions
 
 ## Commands
 
 ```bash
 npm install      # first time only
 npm run dev      # dev server → http://localhost:3000
-npm run build    # production build
-npm run start    # serve the production build locally
+npm run build    # production static build → ./out (with the /PuneetDhaliwal base path)
 ```
 
 ## The #1 rule: content lives in ONE file
@@ -57,16 +55,22 @@ lib/
   asset.js         asset() — resolves a /public filename to its URL
 ```
 
-## Deployment (Vercel)
+## Deployment (GitHub Pages)
 
-Vercel is connected to the GitHub repo and auto-builds on push to the production branch.
-There is **no GitHub Actions workflow** for the Next version (the old GH Pages workflow was
-removed). Migration work lives on the **`nextjs-migration`** branch until merged to `main`.
+`.github/workflows/deploy.yml` runs on every push to `main`: `npm ci` → `npm run build`
+(static export to `./out`) → publishes `./out` to GitHub Pages. Pages source is set to
+"GitHub Actions". Vercel was considered and **not** used — the site needs no server features.
+Migration work lives on the **`nextjs-migration`** branch until merged to `main`.
 
 ## Conventions & gotchas
 
-- **No base path.** On Vercel the site serves from root, so `asset('foo.jpg')` returns
-  `/foo.jpg`. (The old Vite/GitHub-Pages `/PuneetDhaliwal/` base path is gone.)
+- **Base path `/PuneetDhaliwal` — production only.** `next.config.mjs` sets `basePath` when
+  `NODE_ENV === "production"` and exposes it as `NEXT_PUBLIC_BASE_PATH`. Local dev stays at
+  `localhost:3000/`. `next/link` adds the base path automatically; **plain `<img>`/`<video>`/`<a>`
+  to /public files must use `asset()`** from `lib/asset.js`, or they 404 on the live site.
+- **Static export limits:** no API routes, no server actions, no request-time rendering, no
+  `next/image` optimization. Every page must be known at build time (`generateStaticParams`).
+  `trailingSlash: true` so pages export as `folder/index.html`. `public/.nojekyll` is kept.
 - **Routing is file-based.** A folder under `app/` = a route. Project pages come from
   `app/projects/[slug]/page.jsx` + `generateStaticParams()` over `projects[]` in `data.js`.
 - **Adding a project:** append an object to `projects[]` in `data.js` with a unique `slug`,
@@ -89,4 +93,4 @@ removed). Migration work lives on the **`nextjs-migration`** branch until merged
 
 - No **headshot** yet — `profile.photo` is empty, so the hero shows a "PD" monogram.
 - **StrideAssist, CNC router, garage ramp** have no photos yet (only the go-kart does).
-- Once Vercel is verified, decide whether to retire the old GitHub Pages site.
+- Merge `nextjs-migration` → `main` (after Puneet approves) to make the Next version live.
