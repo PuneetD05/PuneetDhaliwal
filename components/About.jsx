@@ -8,6 +8,7 @@ export default function About() {
     ["Years", education.detail],
     ["Honours", education.honours],
     ["Coursework", education.courses],
+    ["Certified", education.certifications],
     ["Based in", profile.location],
   ].filter(([, v]) => v);
 

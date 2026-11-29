@@ -20,11 +20,9 @@ export default function Experience() {
             <div className="job__body">
               <h3>{job.role}</h3>
               <p className="job__org">{job.org}</p>
-              <ul>
-                {job.points.map((p, j) => (
+              {job.points?.length > 0 && (<ul>{job.points.map((p, j) => (
                   <li key={j}>{p}</li>
-                ))}
-              </ul>
+                ))}</ul>)}
             </div>
 
             {job.image && (
