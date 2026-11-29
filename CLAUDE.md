@@ -111,7 +111,7 @@ Migration work lives on the **`nextjs-migration`** branch until merged to `main`
      **UTFR drivetrain** (Sep 2024–May 2025) — both have `points: []` in `lib/data.js`.
   2. Garage ramp footprint: résumé says **67%**, LinkedIn says **66%** — which is right?
   3. Location: site says Toronto, LinkedIn says Ajax (left as Toronto).
-  4. What these photos are (in `Downloads/Engineering -1-001.zip`): a **milled PCB / "MIE366 power
-     supply"** project (LM324N, breadboard, soldering, display), a **model rocket launch** in snow,
-     a **cardboard + PVC + servo prototype**. Could become new projects.
+  4. What these photos are (in `Downloads/Engineering -1-001.zip`): a **model rocket launch** in snow,
+     a **cardboard + PVC + servo prototype**. Could become new projects. (The MIE346 power-supply photos
+     are now the `power-supply` project.)
 - Selfies in that zip (Times Square, Flowerpot Island) were intentionally not used.
