@@ -54,7 +54,7 @@ app/
   globals.css      theme (:root tokens) + ALL styles
   projects/[slug]/page.jsx   per-project page (generateStaticParams pre-renders all)
 components/        Navbar, Hero (full-bleed photo + heroStats), About (headshot + spec sheet),
-                   Experience, ProjectsGrid (photo tiles, first = big), Workshop ("Made by hand"),
+                   Experience, ProjectsGrid (photo tiles, first = big),
                    Skills (rendered as "Toolkit"), Contact
 lib/
   data.js          ← ALL content + getProject()

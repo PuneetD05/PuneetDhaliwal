@@ -22,6 +22,10 @@ export default async function ProjectPage({ params }) {
   if (!project) notFound();
 
   const images = project.images || [];
+  const story = project.story || [];
+  // Gallery = whatever isn't already the banner or paired with story text.
+  const used = new Set([images[0], ...story.map((s) => s.image)]);
+  const extras = images.filter((img) => !used.has(img));
   const idx = projects.findIndex((p) => p.slug === slug);
   const next = projects[(idx + 1) % projects.length];
 
@@ -84,6 +88,29 @@ export default async function ProjectPage({ params }) {
           </aside>
         </div>
 
+        {/* ── Story: each step paired with the image that shows it ── */}
+        {story.length > 0 && (
+          <section className="pp__section">
+            <h2 className="pp__h">How it came together</h2>
+            <div className="story">
+              {story.map((s, i) => (
+                <div className="story__row" key={s.image}>
+                  <a className="story__img" href={asset(s.image)} target="_blank" rel="noreferrer">
+                    <img src={asset(s.image)} alt={s.title} loading="lazy" />
+                  </a>
+                  <div className="story__text">
+                    <p className="story__label">
+                      {String(i + 1).padStart(2, "0")} · {s.label}
+                    </p>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {project.videoFile && (
           <section className="pp__section">
             <h2 className="pp__h">Demo</h2>
@@ -91,11 +118,11 @@ export default async function ProjectPage({ params }) {
           </section>
         )}
 
-        {images.length > 1 && (
+        {extras.length > 0 && (
           <section className="pp__section">
-            <h2 className="pp__h">Gallery</h2>
-            <div className="pp__gallery">
-              {images.slice(1).map((img) => (
+            <h2 className="pp__h">{story.length > 0 ? "More photos" : "Gallery"}</h2>
+            <div className={`pp__gallery ${story.length > 0 ? "pp__gallery--small" : ""}`}>
+              {extras.map((img) => (
                 <a key={img} href={asset(img)} target="_blank" rel="noreferrer">
                   <img src={asset(img)} alt="" loading="lazy" />
                 </a>
