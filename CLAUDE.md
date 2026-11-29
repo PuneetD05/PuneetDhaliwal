@@ -102,16 +102,18 @@ Migration work lives on the **`nextjs-migration`** branch until merged to `main`
   millisecond-timestamp filenames (e.g. `1735547149949.jpg`), keeping the original photo date.
   A `find -newermt today` misses them — look in the cwd by name pattern.
 
-## Status & next steps (as of 2026-11-28 night)
+## Status & next steps (as of 2026-11-29)
 
-- **Local `main` is ahead of GitHub (unpushed commits)** (Shop Floor redesign + LinkedIn details + these notes). The live
-  site still shows the old dark-blue design. **Ask Puneet before pushing** — pushing `main` deploys.
-- **Waiting on Puneet for:**
-  1. Bullets for **Intero Integrity** (Mechanical Design Engineer Intern, May 2026–present) and
-     **UTFR drivetrain** (Sep 2024–May 2025) — Roles now show as one-liners (no bullets) — only needed for the résumé PDF swap.
-  2. (Resolved 2026-11-29: garage ramp = 67% footprint, 120+ concepts, 6-member team — Puneet confirmed.)
-  3. Location: site says Toronto, LinkedIn says Ajax (left as Toronto).
-  4. What these photos are (in `Downloads/Engineering -1-001.zip`): a **model rocket launch** in snow,
-     a **cardboard + PVC + servo prototype**. Could become new projects. (The MIE346 power-supply photos
-     are now the `power-supply` project.)
-- Selfies in that zip (Times Square, Flowerpot Island) were intentionally not used.
+- **Everything is pushed and live** as of 2026-11-29. Puneet prefers to **batch edits and push at the end**
+  of a session (still ask before every push).
+- **Done this session:** power-supply (MIE346) and supermileage (UTSM) projects; "story" rows (text paired
+  with images) on project pages; Projects merged into one **Experience** section (tiles + one-line Roles list);
+  hero = name + 3×3 non-clickable photo collage (`profile.heroMosaic`, keep 9); stats strip, "Made by hand",
+  and GitHub link removed; LinkedIn button in nav; About shows headshot + `about-nyc.jpg` (no caption).
+- **Removed at Puneet's request:** `gokart-driver.jpg` (photo of him on the kart) — don't re-add it.
+- **Still to do:**
+  1. Swap in Puneet's **updated résumé PDF** (`public/Puneet-Dhaliwal-Resume.pdf`) when he sends it; check site
+     wording still matches it.
+  2. Location: site says Toronto, LinkedIn says Ajax (left as Toronto).
+  3. Rocket launch + servo prototype photos are in the hero collage only — could become projects if he has details.
+  4. UTSM page could use more photos of Puneet himself.
