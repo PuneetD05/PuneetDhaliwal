@@ -104,7 +104,7 @@ Migration work lives on the **`nextjs-migration`** branch until merged to `main`
 
 ## Status & next steps (as of 2026-11-28 night)
 
-- **Local `main` is 2 commits ahead of GitHub** (Shop Floor redesign + LinkedIn details). The live
+- **Local `main` is ahead of GitHub (unpushed commits)** (Shop Floor redesign + LinkedIn details + these notes). The live
   site still shows the old dark-blue design. **Ask Puneet before pushing** — pushing `main` deploys.
 - **Waiting on Puneet for:**
   1. Bullets for **Intero Integrity** (Mechanical Design Engineer Intern, May 2026–present) and
