@@ -26,83 +26,109 @@ export default async function ProjectPage({ params }) {
   const next = projects[(idx + 1) % projects.length];
 
   return (
-    <main className="project-page">
-      <p className="back-link">
-        <Link href="/#projects">← Back to projects</Link>
-      </p>
-
-      <header className="project-hero">
-        <span className="project-hero__period">{project.period}</span>
-        <h1>{project.title}</h1>
-        <p className="project-hero__tagline">{project.tagline}</p>
-        <ul className="project-hero__tags">
-          {project.tags.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+    <article className="pp">
+      {/* ── Banner: cover photo with the title over it ── */}
+      <header className={`pp__banner ${images[0] ? "" : "pp__banner--plain"}`}>
+        {images[0] && <img className="pp__banner-img" src={asset(images[0])} alt="" />}
+        <div className="pp__banner-shade" />
+        <div className="pp__banner-text">
+          <Link href="/#projects" className="pp__back">
+            ← All projects
+          </Link>
+          <p className="eyebrow">
+            Project {String(idx + 1).padStart(2, "0")} · {project.period}
+          </p>
+          <h1>{project.title}</h1>
+          <p className="pp__tagline">{project.tagline}</p>
+        </div>
       </header>
 
-      {images[0] && (
-        <figure className="project-cover">
-          <img src={asset(images[0])} alt={project.title} />
-        </figure>
-      )}
-
-      <div className="project-content">
-        <section className="project-overview">
-          <h2>Overview</h2>
-          {project.overview.map((para, i) => (
-            <p key={i}>{para}</p>
-          ))}
-        </section>
-
-        <aside className="project-highlights">
-          <h2>Highlights</h2>
-          <ul>
-            {project.highlights.map((h, i) => (
-              <li key={i}>{h}</li>
+      <div className="pp__body">
+        {/* ── By the numbers ── */}
+        {project.stats?.length > 0 && (
+          <dl className="pp__stats">
+            {project.stats.map((s) => (
+              <div key={s.label}>
+                <dt>{s.value}</dt>
+                <dd>{s.label}</dd>
+              </div>
             ))}
-          </ul>
-        </aside>
-      </div>
+          </dl>
+        )}
 
-      {images.length > 1 && (
-        <section className="project-gallery">
-          <h2>Gallery</h2>
-          <div className="project-gallery__grid">
-            {images.slice(1).map((img) => (
-              <img key={img} src={asset(img)} alt="" loading="lazy" />
+        <div className="pp__grid">
+          <section className="pp__overview">
+            <h2 className="pp__h">Overview</h2>
+            {project.overview.map((para, i) => (
+              <p key={i}>{para}</p>
             ))}
-          </div>
-        </section>
-      )}
+          </section>
 
-      {project.videoFile && (
-        <section className="project-video">
-          <h2>Demo</h2>
-          <video src={asset(project.videoFile)} controls preload="metadata" playsInline />
-        </section>
-      )}
-
-      {(project.link || project.repo) && (
-        <div className="project-links">
-          {project.link && (
-            <a href={project.link} className="btn btn--ghost" target="_blank" rel="noreferrer">
-              Live ↗
-            </a>
-          )}
-          {project.repo && (
-            <a href={project.repo} className="btn btn--ghost" target="_blank" rel="noreferrer">
-              Code ↗
-            </a>
-          )}
+          <aside className="pp__side">
+            <div className="spec">
+              <h3 className="spec__title">What I did</h3>
+              <ul className="pp__highlights">
+                {project.highlights.map((h, i) => (
+                  <li key={i}>{h}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="spec">
+              <h3 className="spec__title">Tools &amp; skills</h3>
+              <ul className="pp__tags">
+                {project.tags.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </aside>
         </div>
-      )}
 
-      <Link href={`/projects/${next.slug}`} className="next-project">
-        <span>Next project</span>
-        <strong>{next.title} →</strong>
-      </Link>
-    </main>
+        {project.videoFile && (
+          <section className="pp__section">
+            <h2 className="pp__h">Demo</h2>
+            <video src={asset(project.videoFile)} controls preload="metadata" playsInline />
+          </section>
+        )}
+
+        {images.length > 1 && (
+          <section className="pp__section">
+            <h2 className="pp__h">Gallery</h2>
+            <div className="pp__gallery">
+              {images.slice(1).map((img) => (
+                <a key={img} href={asset(img)} target="_blank" rel="noreferrer">
+                  <img src={asset(img)} alt="" loading="lazy" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {(project.report || project.link || project.repo) && (
+          <div className="pp__links">
+            {project.report && (
+              <a href={asset(project.report)} className="btn btn--primary" target="_blank" rel="noreferrer">
+                Read the full report ↗
+              </a>
+            )}
+            {project.link && (
+              <a href={asset(project.link)} className="btn btn--ghost" target="_blank" rel="noreferrer">
+                Live ↗
+              </a>
+            )}
+            {project.repo && (
+              <a href={asset(project.repo)} className="btn btn--ghost" target="_blank" rel="noreferrer">
+                Code ↗
+              </a>
+            )}
+          </div>
+        )}
+
+        <Link href={`/projects/${next.slug}`} className="pp__next">
+          <span>Next project</span>
+          <strong>{next.title} →</strong>
+        </Link>
+      </div>
+    </article>
   );
 }

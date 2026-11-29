@@ -23,7 +23,11 @@ with per-project detail pages, statically exported and hosted on **GitHub Pages*
 
 - **Next.js 15 (App Router)** + **React 19**
 - **Plain CSS** (no framework) — all styles in `app/globals.css`, theme tokens in `:root`
-- **Inter** via `next/font/google`
+- **Design: "Shop Floor"** (chosen 2026-11-28) — charcoal `#17181a` / steel / aluminum text,
+  **safety orange `#ff6a13`** single accent, square industrial edges, **photo-led** (real hardware
+  photos first), no gradients/glows/grid backgrounds (those read as a *software* portfolio).
+  Fonts via `next/font/google`: **Archivo Black** (display, uppercase), **Inter** (body),
+  **JetBrains Mono** (labels/stats). Benchmarks: zainglover.ca, andrqx.github.io/portfolio-webpage.
 - **Static export** (`output: "export"`) → hosted on **GitHub Pages** via GitHub Actions
 
 ## Commands
@@ -49,7 +53,9 @@ app/
   page.jsx         home page (assembles the sections)
   globals.css      theme (:root tokens) + ALL styles
   projects/[slug]/page.jsx   per-project page (generateStaticParams pre-renders all)
-components/        Navbar, Hero, About, Experience, ProjectsGrid, Skills, Contact
+components/        Navbar, Hero (full-bleed photo + heroStats), About (headshot + spec sheet),
+                   Experience, ProjectsGrid (photo tiles, first = big), Workshop ("Made by hand"),
+                   Skills (rendered as "Toolkit"), Contact
 lib/
   data.js          ← ALL content + getProject()
   asset.js         asset() — resolves a /public filename to its URL
@@ -63,6 +69,13 @@ lib/
 Migration work lives on the **`nextjs-migration`** branch until merged to `main`.
 
 ## Conventions & gotchas
+
+- **Don't run `npm run build` while `npm run dev` is running** — both use `.next/` and the dev
+  server starts returning 500s. Fix: stop dev, delete `.next`, restart `npm run dev`.
+- **Every project should have `stats`** (`[{ value, label }]`, 3 items) — shown on the home tile
+  and as the "by the numbers" row on the project page. Numbers > adjectives for recruiters.
+- **Photos:** resize big phone photos before adding (~1400–1800px, JPEG q≈82). StrideAssist and
+  CNC router images/text came from teammate Zain Glover's site (shared projects — Puneet approved).
 
 - **Base path `/PuneetDhaliwal` — production only.** `next.config.mjs` sets `basePath` when
   `NODE_ENV === "production"` and exposes it as `NEXT_PUBLIC_BASE_PATH`. Local dev stays at

@@ -2,35 +2,32 @@ import Link from "next/link";
 import { projects } from "@/lib/data";
 import { asset } from "@/lib/asset";
 
-function ProjectCard({ project }) {
+function Tile({ project, index }) {
   const cover = project.images?.[0];
 
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className={`pcard ${project.featured ? "pcard--featured" : ""}`}
+      className={`tile ${index === 0 ? "tile--big" : ""}`}
     >
-      <div className="pcard__media">
-        {cover ? (
-          <img src={asset(cover)} alt={project.title} loading="lazy" />
-        ) : (
-          <span className="pcard__placeholder">{project.title.charAt(0)}</span>
-        )}
-        {project.videoFile && <span className="pcard__badge">▶ Video</span>}
-      </div>
+      {cover && <img className="tile__img" src={asset(cover)} alt={project.title} loading="lazy" />}
+      <div className="tile__shade" />
 
-      <div className="pcard__body">
-        <div className="pcard__head">
-          <h3>{project.title}</h3>
-          {project.period && <span className="pcard__period">{project.period}</span>}
-        </div>
-        <p className="pcard__tagline">{project.tagline}</p>
-        <ul className="pcard__tags">
-          {project.tags.slice(0, 3).map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-        <span className="pcard__cta">View project →</span>
+      <span className="tile__num">{String(index + 1).padStart(2, "0")}</span>
+      {project.videoFile && <span className="tile__badge">▶ Video</span>}
+
+      <div className="tile__info">
+        <h3>{project.title}</h3>
+        <p className="tile__tagline">{project.tagline}</p>
+        {project.stats?.length > 0 && (
+          <p className="tile__stats">
+            {project.stats
+              .slice(0, index === 0 ? 3 : 2)
+              .map((s) => `${s.value} ${s.label}`)
+              .join("  ·  ")}
+          </p>
+        )}
+        <span className="tile__cta">View project →</span>
       </div>
     </Link>
   );
@@ -44,9 +41,9 @@ export default function ProjectsGrid() {
         <h2 className="section__title">Projects</h2>
       </div>
 
-      <div className="projects">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+      <div className="tiles">
+        {projects.map((p, i) => (
+          <Tile key={p.slug} project={p} index={i} />
         ))}
       </div>
     </section>
