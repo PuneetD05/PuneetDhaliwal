@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact">
       <div className="section__head">
-        <span className="section__num">06</span>
+        <span className="section__num">04</span>
         <h2 className="section__title">Contact</h2>
       </div>
 

@@ -21,7 +21,7 @@ export default function Hero() {
         <p className="hero__tagline">{profile.tagline}</p>
 
         <div className="hero__actions">
-          <a href="#projects" className="btn btn--primary">
+          <a href="#experience" className="btn btn--primary">
             See my work
           </a>
           {profile.resumeUrl && (

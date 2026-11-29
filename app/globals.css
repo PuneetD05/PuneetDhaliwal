@@ -271,44 +271,40 @@ main {
 .about__text { font-size: 1.08rem; }
 .about__text p + p { margin-top: 18px; }
 
-/* ── Experience ───────────────────────────────────────────── */
-.jobs { border-top: 1px solid var(--line); }
-.job {
-  display: grid;
-  grid-template-columns: 190px 1fr;
-  gap: 32px;
-  padding: 34px 0;
-  border-bottom: 1px solid var(--line);
-}
-.job--img { grid-template-columns: 190px 1fr 280px; }
-.job__meta { display: flex; flex-direction: column; gap: 4px; }
-.job__period {
+/* ── Experience: compact roles list (under the tiles) ──── */
+.roles__title {
+  margin: 56px 0 14px;
   font-family: var(--mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--accent);
 }
-.job__loc { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
-.job__body h3 {
+.roles { border-top: 1px solid var(--line); }
+.roles__row {
+  display: grid;
+  grid-template-columns: 190px 1fr 160px 70px;
+  gap: 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.roles__row--link { transition: background 0.2s; }
+.roles__row--link:hover { background: var(--panel); }
+.roles__row--link:hover strong { color: var(--accent); }
+.roles__period { font-family: var(--mono); font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.roles__main strong {
   font-family: var(--display);
-  font-size: 1.35rem;
+  font-weight: 400;
+  font-size: 1.1rem;
   text-transform: uppercase;
   color: var(--heading);
-  line-height: 1.15;
+  transition: color 0.2s;
 }
-.job__org { color: var(--muted); margin: 4px 0 14px; }
-.job__body li { position: relative; padding-left: 20px; margin-top: 8px; }
-.job__body li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.65em;
-  width: 8px;
-  height: 2px;
-  background: var(--accent);
-}
-.job__img { border: 1px solid var(--line); }
-.job__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.roles__org { display: block; color: var(--muted); font-size: 0.93rem; }
+.roles__loc { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+.roles__go { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); text-align: right; }
 
 /* ── Projects: photo tiles ────────────────────────────────── */
 .tiles {
@@ -651,8 +647,6 @@ main {
 @media (max-width: 1000px) {
   .about { grid-template-columns: 200px 1fr; }
   .about .spec { grid-column: 1 / -1; }
-  .job--img { grid-template-columns: 160px 1fr; }
-  .job__img { grid-column: 2; max-width: 320px; }
 }
 
 @media (max-width: 760px) {
@@ -682,8 +676,9 @@ main {
   .section { padding: 72px 0; }
   .about { grid-template-columns: 1fr; }
   .about__photo { max-width: 240px; }
-  .job, .job--img { grid-template-columns: 1fr; gap: 14px; }
-  .job__img { grid-column: auto; }
+  .roles__row { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .roles__period { grid-column: 1 / -1; }
+  .roles__loc { display: none; }
 
   .tiles { grid-template-columns: 1fr; grid-auto-rows: 320px; }
   .tile--big, .tile:last-child { grid-column: auto !important; grid-row: span 1; }

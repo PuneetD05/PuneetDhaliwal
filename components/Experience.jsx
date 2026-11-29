@@ -1,5 +1,40 @@
-import { experience } from "@/lib/data";
+import Link from "next/link";
+import { experience, projects } from "@/lib/data";
 import { asset } from "@/lib/asset";
+
+// One "Experience" section: project/design-team tiles first (the visual,
+// clickable part), then a compact one-line-per-role list underneath.
+
+function Tile({ project, index }) {
+  const cover = project.images?.[0];
+
+  return (
+    <Link
+      href={`/projects/${project.slug}`}
+      className={`tile ${index === 0 ? "tile--big" : ""}`}
+    >
+      {cover && <img className="tile__img" src={asset(cover)} alt={project.title} loading="lazy" />}
+      <div className="tile__shade" />
+
+      <span className="tile__num">{String(index + 1).padStart(2, "0")}</span>
+      {project.videoFile && <span className="tile__badge">▶ Video</span>}
+
+      <div className="tile__info">
+        <h3>{project.title}</h3>
+        <p className="tile__tagline">{project.tagline}</p>
+        {project.stats?.length > 0 && (
+          <p className="tile__stats">
+            {project.stats
+              .slice(0, index === 0 ? 3 : 2)
+              .map((s) => `${s.value} ${s.label}`)
+              .join("  ·  ")}
+          </p>
+        )}
+        <span className="tile__cta">View project →</span>
+      </div>
+    </Link>
+  );
+}
 
 export default function Experience() {
   return (
@@ -9,30 +44,39 @@ export default function Experience() {
         <h2 className="section__title">Experience</h2>
       </div>
 
-      <div className="jobs">
-        {experience.map((job, i) => (
-          <article key={i} className={`job ${job.image ? "job--img" : ""}`}>
-            <div className="job__meta">
-              <span className="job__period">{job.period}</span>
-              {job.location && <span className="job__loc">{job.location}</span>}
-            </div>
-
-            <div className="job__body">
-              <h3>{job.role}</h3>
-              <p className="job__org">{job.org}</p>
-              {job.points?.length > 0 && (<ul>{job.points.map((p, j) => (
-                  <li key={j}>{p}</li>
-                ))}</ul>)}
-            </div>
-
-            {job.image && (
-              <figure className="job__img">
-                <img src={asset(job.image)} alt={`${job.role} — ${job.org}`} loading="lazy" />
-              </figure>
-            )}
-          </article>
+      <div className="tiles">
+        {projects.map((p, i) => (
+          <Tile key={p.slug} project={p} index={i} />
         ))}
       </div>
+
+      <h3 className="roles__title">Roles</h3>
+      <ul className="roles">
+        {experience.map((job) => {
+          const inner = (
+            <>
+              <span className="roles__period">{job.period}</span>
+              <span className="roles__main">
+                <strong>{job.role}</strong>
+                <span className="roles__org">{job.org}</span>
+              </span>
+              <span className="roles__loc">{job.location}</span>
+              <span className="roles__go">{job.project ? "View →" : ""}</span>
+            </>
+          );
+          return (
+            <li key={job.org}>
+              {job.project ? (
+                <Link href={`/projects/${job.project}`} className="roles__row roles__row--link">
+                  {inner}
+                </Link>
+              ) : (
+                <div className="roles__row">{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }

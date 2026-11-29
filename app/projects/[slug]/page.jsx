@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }) {
         {images[0] && <img className="pp__banner-img" src={asset(images[0])} alt="" />}
         <div className="pp__banner-shade" />
         <div className="pp__banner-text">
-          <Link href="/#projects" className="pp__back">
+          <Link href="/#experience" className="pp__back">
             ← All projects
           </Link>
           <p className="eyebrow">

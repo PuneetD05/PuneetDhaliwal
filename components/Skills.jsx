@@ -4,7 +4,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <div className="section__head">
-        <span className="section__num">05</span>
+        <span className="section__num">03</span>
         <h2 className="section__title">Toolkit</h2>
       </div>
 
