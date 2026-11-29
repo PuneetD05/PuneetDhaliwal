@@ -102,8 +102,16 @@ Migration work lives on the **`nextjs-migration`** branch until merged to `main`
   millisecond-timestamp filenames (e.g. `1735547149949.jpg`), keeping the original photo date.
   A `find -newermt today` misses them — look in the cwd by name pattern.
 
-## Still TODO / optional
+## Status & next steps (as of 2026-11-28 night)
 
-- No **headshot** yet — `profile.photo` is empty, so the hero shows a "PD" monogram.
-- **StrideAssist, CNC router, garage ramp** have no photos yet (only the go-kart does).
-- Merge `nextjs-migration` → `main` (after Puneet approves) to make the Next version live.
+- **Local `main` is 2 commits ahead of GitHub** (Shop Floor redesign + LinkedIn details). The live
+  site still shows the old dark-blue design. **Ask Puneet before pushing** — pushing `main` deploys.
+- **Waiting on Puneet for:**
+  1. Bullets for **Intero Integrity** (Mechanical Design Engineer Intern, May 2026–present) and
+     **UTFR drivetrain** (Sep 2024–May 2025) — both have `points: []` in `lib/data.js`.
+  2. Garage ramp footprint: résumé says **67%**, LinkedIn says **66%** — which is right?
+  3. Location: site says Toronto, LinkedIn says Ajax (left as Toronto).
+  4. What these photos are (in `Downloads/Engineering -1-001.zip`): a **milled PCB / "MIE366 power
+     supply"** project (LM324N, breadboard, soldering, display), a **model rocket launch** in snow,
+     a **cardboard + PVC + servo prototype**. Could become new projects.
+- Selfies in that zip (Times Square, Flowerpot Island) were intentionally not used.
