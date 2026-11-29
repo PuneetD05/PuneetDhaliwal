@@ -108,8 +108,8 @@ Migration work lives on the **`nextjs-migration`** branch until merged to `main`
   site still shows the old dark-blue design. **Ask Puneet before pushing** — pushing `main` deploys.
 - **Waiting on Puneet for:**
   1. Bullets for **Intero Integrity** (Mechanical Design Engineer Intern, May 2026–present) and
-     **UTFR drivetrain** (Sep 2024–May 2025) — both have `points: []` in `lib/data.js`.
-  2. (Resolved 2026-11-29: garage ramp footprint is 67%, per Intero résumé.)
+     **UTFR drivetrain** (Sep 2024–May 2025) — Roles now show as one-liners (no bullets) — only needed for the résumé PDF swap.
+  2. (Resolved 2026-11-29: garage ramp = 67% footprint, 120+ concepts, 6-member team — Puneet confirmed.)
   3. Location: site says Toronto, LinkedIn says Ajax (left as Toronto).
   4. What these photos are (in `Downloads/Engineering -1-001.zip`): a **model rocket launch** in snow,
      a **cardboard + PVC + servo prototype**. Could become new projects. (The MIE346 power-supply photos
