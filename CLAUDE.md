@@ -53,7 +53,7 @@ app/
   page.jsx         home page (assembles the sections)
   globals.css      theme (:root tokens) + ALL styles
   projects/[slug]/page.jsx   per-project page (generateStaticParams pre-renders all)
-components/        Navbar, Hero (name + 2×2 project mosaic from profile.heroMosaic), About (headshot + spec sheet),
+components/        Navbar, Hero (name + non-clickable photo collage from profile.heroMosaic), About (headshot + spec sheet),
                    Experience (project tiles, first = big, + one-line "Roles" list),
                    Skills (rendered as "Toolkit"), Contact
 lib/

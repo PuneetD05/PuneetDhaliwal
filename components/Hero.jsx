@@ -1,14 +1,11 @@
-import Link from "next/link";
-import { profile, projects } from "@/lib/data";
+import { profile } from "@/lib/data";
 import { asset } from "@/lib/asset";
 
-// Hero: name + tagline on the left, a 2×2 mosaic of project photos on the
-// right (each tile links to its project). Mosaic picks live in profile.heroMosaic.
+// Hero: name + tagline on the left, a photo collage of engineering work on the
+// right (decorative, not clickable). Photos are listed in profile.heroMosaic.
 export default function Hero() {
   const [first, ...rest] = profile.name.split(" ");
-  const mosaic = (profile.heroMosaic || [])
-    .map((m) => ({ ...m, project: projects.find((p) => p.slug === m.project) }))
-    .filter((m) => m.project);
+  const mosaic = profile.heroMosaic || [];
 
   return (
     <section id="top" className="hero">
@@ -40,12 +37,11 @@ export default function Hero() {
         </div>
 
         {mosaic.length > 0 && (
-          <div className="hero__mosaic">
-            {mosaic.map((m) => (
-              <Link key={m.image} href={`/projects/${m.project.slug}`} className="hero__tile">
-                <img src={asset(m.image)} alt={m.project.title} />
-                <span>{m.label || m.project.title}</span>
-              </Link>
+          <div className="hero__mosaic" aria-hidden="true">
+            {mosaic.map((img) => (
+              <div key={img} className="hero__tile">
+                <img src={asset(img)} alt="" />
+              </div>
             ))}
           </div>
         )}
