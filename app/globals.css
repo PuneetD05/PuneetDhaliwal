@@ -244,16 +244,6 @@ main {
 }
 .about__photos { display: flex; flex-direction: column; gap: 14px; }
 .about__photo { border: 1px solid var(--line); }
-.about__photo--casual figcaption {
-  padding: 8px 10px;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-top: 2px solid var(--accent);
-  background: var(--panel);
-}
 .about__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(0.15); }
 .about__text { font-size: 1.08rem; }
 .about__text p + p { margin-top: 18px; }

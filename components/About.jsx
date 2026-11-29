@@ -27,8 +27,7 @@ export default function About() {
             </figure>
             {profile.photoCasual && (
               <figure className="about__photo about__photo--casual">
-                <img src={asset(profile.photoCasual.image)} alt={`${profile.name}, ${profile.photoCasual.caption}`} />
-                <figcaption>{profile.photoCasual.caption}</figcaption>
+                <img src={asset(profile.photoCasual)} alt={profile.name} />
               </figure>
             )}
           </div>
