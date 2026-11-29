@@ -121,6 +121,19 @@ main {
   padding: 8px 14px;
 }
 .nav__resume:hover { background: var(--heading); }
+.nav__linkedin {
+  margin-left: 10px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--heading);
+  border: 1px solid var(--steel);
+  padding: 7px 13px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.nav__linkedin:hover { border-color: var(--accent); color: var(--accent); }
 .nav__toggle {
   display: none;
   flex-direction: column;
@@ -653,7 +666,8 @@ main {
   }
   .nav__links.is-open { max-height: 480px; }
   .nav__link { text-align: left; padding: 16px var(--gutter); border-top: 1px solid var(--line); }
-  .nav__resume { margin: 14px var(--gutter); text-align: center; }
+  .nav__linkedin { margin: 14px var(--gutter) 0; text-align: center; }
+  .nav__resume { margin: 10px var(--gutter) 14px; text-align: center; }
 
   .hero__inner { grid-template-columns: 1fr; gap: 40px; padding: 56px var(--gutter) 64px; min-height: 0; }
   .hero__mosaic { grid-auto-rows: 140px; }

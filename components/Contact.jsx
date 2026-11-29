@@ -28,9 +28,6 @@ export default function Contact() {
             <a href={asset(profile.resumeUrl)} target="_blank" rel="noreferrer">Résumé ↗</a>
           </li>
         )}
-        <li>
-          <a href={profile.socials.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-        </li>
         {profile.phone && (
           <li>
             <a href={`tel:${profile.phone}`}>{profile.phone}</a>

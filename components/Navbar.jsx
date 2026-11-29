@@ -55,6 +55,17 @@ export default function Navbar() {
             {s.label}
           </button>
         ))}
+        {profile.socials?.linkedin && (
+          <a
+            className="nav__linkedin"
+            href={profile.socials.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setOpen(false)}
+          >
+            LinkedIn ↗
+          </a>
+        )}
         {profile.resumeUrl && (
           <a
             className="nav__resume"
