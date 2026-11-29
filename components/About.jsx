@@ -21,9 +21,17 @@ export default function About() {
 
       <div className="about">
         {profile.photo && (
-          <figure className="about__photo">
-            <img src={asset(profile.photo)} alt={profile.name} />
-          </figure>
+          <div className="about__photos">
+            <figure className="about__photo">
+              <img src={asset(profile.photo)} alt={profile.name} />
+            </figure>
+            {profile.photoCasual && (
+              <figure className="about__photo about__photo--casual">
+                <img src={asset(profile.photoCasual.image)} alt={`${profile.name}, ${profile.photoCasual.caption}`} />
+                <figcaption>{profile.photoCasual.caption}</figcaption>
+              </figure>
+            )}
+          </div>
         )}
 
         <div className="about__text">
