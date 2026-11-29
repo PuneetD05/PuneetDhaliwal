@@ -75,7 +75,7 @@ Migration work lives on the **`nextjs-migration`** branch until merged to `main`
 - **Every project should have `stats`** (`[{ value, label }]`, 3 items) — shown on the home tile
   and as the "by the numbers" row on the project page. Numbers > adjectives for recruiters.
 - **Photos:** resize big phone photos before adding (~1400–1800px, JPEG q≈82). StrideAssist and
-  CNC router images/text came from teammate Zain Glover's site (shared projects — Puneet approved).
+  CNC router images/text, and the UTSM (`utsm-*`) images, came from teammate Zain Glover's site (shared projects — Zain approved).
 
 - **Base path `/PuneetDhaliwal` — production only.** `next.config.mjs` sets `basePath` when
   `NODE_ENV === "production"` and exposes it as `NEXT_PUBLIC_BASE_PATH`. Local dev stays at
