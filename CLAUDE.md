@@ -109,7 +109,7 @@ Migration work lives on the **`nextjs-migration`** branch until merged to `main`
 - **Waiting on Puneet for:**
   1. Bullets for **Intero Integrity** (Mechanical Design Engineer Intern, May 2026–present) and
      **UTFR drivetrain** (Sep 2024–May 2025) — both have `points: []` in `lib/data.js`.
-  2. Garage ramp footprint: résumé says **67%**, LinkedIn says **66%** — which is right?
+  2. (Resolved 2026-11-29: garage ramp footprint is 67%, per Intero résumé.)
   3. Location: site says Toronto, LinkedIn says Ajax (left as Toronto).
   4. What these photos are (in `Downloads/Engineering -1-001.zip`): a **model rocket launch** in snow,
      a **cardboard + PVC + servo prototype**. Could become new projects. (The MIE346 power-supply photos
