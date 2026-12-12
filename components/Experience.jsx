@@ -45,7 +45,7 @@ export default function Experience() {
       </div>
 
       <div className="tiles">
-        {projects.map((p, i) => (
+        {projects.filter((p) => p.grid !== false).map((p, i) => (
           <Tile key={p.slug} project={p} index={i} />
         ))}
       </div>
@@ -71,21 +71,7 @@ export default function Experience() {
                   {inner}
                 </Link>
               ) : (
-                <div className={`roles__row ${job.blurb ? "roles__row--open" : ""}`}>{inner}</div>
-              )}
-              {job.blurb && (
-                <div className="roles__detail">
-                  {job.image && (
-                    <figure className="roles__img">
-                      <img src={asset(job.image)} alt={`${job.role}, ${job.org}`} loading="lazy" />
-                    </figure>
-                  )}
-                  <div className="roles__blurb">
-                    {job.blurb.map((p, i) => (
-                      <p key={i}>{p}</p>
-                    ))}
-                  </div>
-                </div>
+                <div className="roles__row">{inner}</div>
               )}
             </li>
           );

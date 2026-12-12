@@ -26,8 +26,10 @@ export default async function ProjectPage({ params }) {
   // Gallery = whatever isn't already the banner or paired with story text.
   const used = new Set([images[0], ...story.map((s) => s.image)]);
   const extras = images.filter((img) => !used.has(img));
-  const idx = projects.findIndex((p) => p.slug === slug);
-  const next = projects[(idx + 1) % projects.length];
+  // Numbering + "next project" only walk the projects shown as tiles.
+  const listed = projects.filter((p) => p.grid !== false);
+  const idx = listed.findIndex((p) => p.slug === slug);
+  const next = listed[(idx + 1) % listed.length];
 
   return (
     <article className="pp">
@@ -40,7 +42,7 @@ export default async function ProjectPage({ params }) {
             ← All projects
           </Link>
           <p className="eyebrow">
-            Project {String(idx + 1).padStart(2, "0")} · {project.period}
+            {project.kind || `Project ${String(idx + 1).padStart(2, "0")}`} · {project.period}
           </p>
           <h1>{project.title}</h1>
           <p className="pp__tagline">{project.tagline}</p>
