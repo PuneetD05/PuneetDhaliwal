@@ -41,6 +41,9 @@ export default async function ProjectPage({ params }) {
           <Link href="/#experience" className="pp__back">
             ← All projects
           </Link>
+          {project.logo && (
+            <img className="pp__banner-logo" src={asset(project.logo)} alt="" />
+          )}
           <p className="eyebrow">
             {project.kind || `Project ${String(idx + 1).padStart(2, "0")}`} · {project.period}
           </p>
