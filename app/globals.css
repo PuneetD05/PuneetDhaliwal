@@ -313,6 +313,18 @@ main {
   transition: transform 0.5s ease;
 }
 .tile:hover .tile__img { transform: scale(1.04); }
+.tile__logo {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: 46%;
+  max-width: 200px;
+  opacity: 0.9;
+  transition: opacity 0.3s;
+}
+.tile:hover .tile__logo { opacity: 1; }
 /* Small tiles often show CAD renders on white — use a heavier shade so text stays readable */
 .tile:not(.tile--big) .tile__shade {
   background: linear-gradient(to top, rgba(23, 24, 26, 0.98) 0%, rgba(23, 24, 26, 0.9) 50%, rgba(23, 24, 26, 0.1) 85%);

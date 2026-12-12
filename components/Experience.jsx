@@ -14,6 +14,9 @@ function Tile({ project, index }) {
       className={`tile ${index === 0 ? "tile--big" : ""}`}
     >
       {cover && <img className="tile__img" src={asset(cover)} alt={project.title} loading="lazy" />}
+      {!cover && project.logo && (
+        <img className="tile__logo" src={asset(project.logo)} alt="" loading="lazy" />
+      )}
       <div className="tile__shade" />
 
       <span className="tile__num">{String(index + 1).padStart(2, "0")}</span>
