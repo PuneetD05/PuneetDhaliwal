@@ -83,7 +83,8 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--gutter);
+  /* line the nav up with the centred content column on wide screens */
+  padding: 0 max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter)));
   background: rgba(23, 24, 26, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
@@ -315,12 +316,12 @@ main {
 .tile:hover .tile__img { transform: scale(1.04); }
 .tile__logo {
   position: absolute;
-  top: 30%;
+  top: 28px;
   left: 50%;
   z-index: 1;
-  transform: translate(-50%, -50%);
-  width: 46%;
-  max-width: 200px;
+  transform: translateX(-50%);
+  width: 40%;
+  max-width: 170px;
   opacity: 0.9;
   transition: opacity 0.3s;
 }
@@ -657,9 +658,17 @@ main {
 @media (max-width: 1000px) {
   .about { grid-template-columns: 200px 1fr; }
   .about .spec { grid-column: 1 / -1; }
+
+  .hero__inner { grid-template-columns: 1fr; gap: 44px; padding: 64px var(--gutter) 72px; min-height: 0; }
+  .hero__mosaic { grid-auto-rows: 170px; }
+
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .tile--big { grid-column: span 2; grid-row: span 1; }
+  .tile:nth-child(n):last-child { grid-column: auto; }
+  .tile:nth-child(even):last-child { grid-column: span 2; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .nav__toggle { display: flex; }
   .nav__links {
     position: absolute;
@@ -679,7 +688,9 @@ main {
   .nav__link { text-align: left; padding: 16px var(--gutter); border-top: 1px solid var(--line); }
   .nav__linkedin { margin: 14px var(--gutter) 0; text-align: center; }
   .nav__resume { margin: 10px var(--gutter) 14px; text-align: center; }
+}
 
+@media (max-width: 760px) {
   .hero__inner { grid-template-columns: 1fr; gap: 40px; padding: 56px var(--gutter) 64px; min-height: 0; }
   .hero__mosaic { grid-auto-rows: 100px; gap: 6px; }
 
@@ -694,6 +705,7 @@ main {
   .tiles { grid-template-columns: 1fr; grid-auto-rows: 320px; }
   .tile--big, .tile:last-child { grid-column: auto !important; grid-row: span 1; }
   .tile:not(.tile--big) .tile__tagline { display: block; }
+  .tile__logo { top: 20px; width: 30%; }
 
   .toolkit__row { grid-template-columns: 1fr; gap: 10px; }
   .pp__grid { grid-template-columns: 1fr; }
