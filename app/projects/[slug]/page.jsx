@@ -11,8 +11,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = getProject(slug);
+  if (!project) return { title: "Project · Puneet Dhaliwal" };
+  // Each project gets its own link preview (LinkedIn etc.): public/og/<slug>.jpg, 1200×627.
+  const site = "https://puneetd05.github.io/PuneetDhaliwal/";
+  const url = `${site}projects/${project.slug}/`;
+  const image = `${site}og/${project.slug}.jpg`;
+  const title = `${project.title} · Puneet Dhaliwal`;
   return {
-    title: project ? `${project.title} · Puneet Dhaliwal` : "Project · Puneet Dhaliwal",
+    title,
+    description: project.tagline,
+    openGraph: { type: "article", url, siteName: "Puneet Dhaliwal", title, description: project.tagline, images: [{ url: image, width: 1200, height: 627, alt: project.title }] },
+    twitter: { card: "summary_large_image", title, description: project.tagline, images: [image] },
   };
 }
 
